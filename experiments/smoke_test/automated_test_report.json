@@ -1,0 +1,115 @@
+{
+  "blender_binary": "/home/spark/.local/bin/blender",
+  "smoke_process": {
+    "returncode": 0,
+    "wall_sec": 22.776,
+    "user_cpu_sec": 40.996,
+    "sys_cpu_sec": 3.188,
+    "peak_rss_mb": 731.54
+  },
+  "in_blender_meta": {
+    "blender_version": "4.2.23 LTS",
+    "render_engine": "CYCLES",
+    "resolution": [
+      960,
+      540
+    ],
+    "samples": 32,
+    "mesh_stats": {
+      "ShipHull": {
+        "vertices": 56,
+        "polygons": 51
+      },
+      "BridgeCabin": {
+        "vertices": 8,
+        "polygons": 6
+      },
+      "Wheelhouse": {
+        "vertices": 8,
+        "polygons": 6
+      },
+      "BridgeWindow": {
+        "vertices": 8,
+        "polygons": 6
+      },
+      "CargoCube": {
+        "vertices": 8,
+        "polygons": 6
+      },
+      "FunnelCylinder": {
+        "vertices": 64,
+        "polygons": 34
+      },
+      "WaterPlane": {
+        "vertices": 4,
+        "polygons": 1
+      }
+    },
+    "outputs": {
+      "render_png": "/working_dir/c_425d6ec3354ca694/experiments/smoke_test/ship_render.png",
+      "blend_file": "/working_dir/c_425d6ec3354ca694/experiments/smoke_test/ship_scene.blend",
+      "glb_file": "/working_dir/c_425d6ec3354ca694/experiments/smoke_test/ship_model.glb"
+    },
+    "timings_sec": {
+      "scene_build": 0.096,
+      "render": 22.031,
+      "save_blend": 0.001,
+      "export_glb": 0.094,
+      "total_in_blender": 22.222
+    }
+  },
+  "validations": {
+    "process_exit_ok": true,
+    "png": {
+      "valid": true,
+      "width": 960,
+      "height": 540,
+      "size_bytes": 564280
+    },
+    "blend": {
+      "valid": true,
+      "header": "BLENDER",
+      "size_bytes": 597568
+    },
+    "glb_header": {
+      "valid": true,
+      "magic": "glTF",
+      "version": 2,
+      "declared_length": 20076,
+      "size_bytes": 20076
+    },
+    "glb_reload": {
+      "returncode": 0,
+      "wall_sec": 0.528,
+      "mesh_count": 6,
+      "meshes": {
+        "ShipHull": {
+          "verts": 160,
+          "polys": 108
+        },
+        "BridgeCabin": {
+          "verts": 24,
+          "polys": 12
+        },
+        "Wheelhouse": {
+          "verts": 24,
+          "polys": 12
+        },
+        "BridgeWindow": {
+          "verts": 24,
+          "polys": 12
+        },
+        "CargoCube": {
+          "verts": 24,
+          "polys": 12
+        },
+        "FunnelCylinder": {
+          "verts": 192,
+          "polys": 124
+        }
+      },
+      "valid": true
+    }
+  },
+  "all_passed": true
+}
