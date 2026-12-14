@@ -1,8 +1,16 @@
-"""Hard-gated composite reward scorer for VLM 3D Modeling RL.
+"""Hard-gated composite reward scorer for VLM 3D Modeling RL (v2 — anti-reward-hacking).
 
-Follows the feasibility report design:
-  R_total = I(export_ok and non_empty) * (0.45 * R_geo + 0.35 * R_vis + 0.20 * R_topo) + R_eff
-  (When visual views are not provided, redistributes weights to 0.70 * R_geo + 0.30 * R_topo.)
+Key v2 anti-hacking design:
+  - Topology (`r_topo`) is a multiplicative quality gate in [0.5, 1.0], NEVER a free
+    additive bonus (prevents flat slabs / raw cubes from scoring 0.30+ for free).
+  - Stronger BBox aspect-ratio and Chamfer penalties inside `r_geo` so stretched
+    100m toothpicks or vertical walls are heavily penalized.
+  - Formula:
+      If multi-view visual renders supplied:
+        R_main = (0.55 * r_geo + 0.45 * r_vis) * (0.5 + 0.5 * r_topo)
+      Else:
+        R_main = r_geo * (0.5 + 0.5 * r_topo)
+      R_total = I(export_ok and non_empty) * R_main + R_eff
 """
 
 from __future__ import annotations
@@ -25,7 +33,7 @@ def score_episode(
     total_turns: int = 1,
     max_turns: int = 12,
 ) -> dict[str, Any]:
-    # Efficiency shaping term in [-0.30, +0.05]
+    # Efficiency shaping term in [-0.30, 0.0]
     r_eff = max(-0.30, -0.05 * invalid_tool_calls - 0.005 * max(0, total_turns - 4))
 
     if pred_glb is None or not Path(pred_glb).exists() or Path(pred_glb).stat().st_size < 100:
@@ -54,28 +62,34 @@ def score_episode(
             "metrics": {},
         }
 
-    # Geometry sub-score in [0, 1]
-    cd_score = math.exp(-4.0 * geo["chamfer_l1"])
-    bbox_score = math.exp(-1.5 * geo["bbox_ratio_error"])
-    centroid_score = math.exp(-2.0 * geo["centroid_error"])
-    r_geo = 0.40 * geo["fscore"] + 0.35 * cd_score + 0.15 * bbox_score + 0.10 * centroid_score
+    # Strict Geometry sub-score in [0, 1]
+    cd_score = math.exp(-5.0 * geo["chamfer_l1"])
+    bbox_score = math.exp(-2.5 * geo["bbox_ratio_error"])
+    centroid_score = math.exp(-2.5 * geo["centroid_error"])
+    r_geo = (
+        0.40 * geo["fscore"]
+        + 0.30 * cd_score
+        + 0.20 * bbox_score
+        + 0.10 * centroid_score
+    )
 
-    # Topology sub-score in [0, 1]
+    # Topology quality gate in [0, 1] (multiplicative, not free additive points)
     nm_penalty = min(1.0, topo["non_manifold_ratio"] * 5.0)
     deg_penalty = min(0.5, topo["degenerate_faces"] / max(1, topo["faces"]))
-    face_ok = 1.0 if 12 <= topo["faces"] <= 50000 else 0.5
+    face_ok = 1.0 if 24 <= topo["faces"] <= 50000 else 0.5
     r_topo = max(0.0, (1.0 - 0.5 * nm_penalty - 0.3 * deg_penalty) * face_ok)
+    topo_gate = 0.5 + 0.5 * r_topo
 
     # Visual sub-score in [0, 1] if multi-view renders supplied
     has_vis = bool(pred_views and gt_views)
     if has_vis:
         vis = compute_multiview_visual_metrics(pred_views, gt_views)  # type: ignore[arg-type]
         r_vis = vis["mean_silhouette_iou"]
-        main_score = 0.45 * r_geo + 0.35 * r_vis + 0.20 * r_topo
+        main_score = (0.55 * r_geo + 0.45 * r_vis) * topo_gate
     else:
         vis = {}
         r_vis = 0.0
-        main_score = 0.70 * r_geo + 0.30 * r_topo
+        main_score = r_geo * topo_gate
 
     r_total = main_score + r_eff
     return {
