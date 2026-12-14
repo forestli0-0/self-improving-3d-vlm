@@ -87,14 +87,15 @@ def build_blender_function_tools(
                     counters["invalid_calls"] += 1
 
                 # Return multimodal ToolOutputImage list when render_scene succeeds
+                obs_payload = {"turn": env.turn_idx, "max_turns": env.max_turns, **res}
                 if res.get("ok") and name == "render_scene":
-                    outputs: list[Any] = [ToolOutputText(text=json.dumps(res, ensure_ascii=False))]
+                    outputs: list[Any] = [ToolOutputText(text=json.dumps(obs_payload, ensure_ascii=False))]
                     for _view_name, img_path in res.get("data", {}).get("views", {}).items():
                         if Path(img_path).exists():
                             outputs.append(ToolOutputImage(image_url=encode_image_data_url(img_path), detail="auto"))
                     return outputs
 
-                return json.dumps(res, ensure_ascii=False)
+                return json.dumps(obs_payload, ensure_ascii=False)
 
             return _on_invoke
 
