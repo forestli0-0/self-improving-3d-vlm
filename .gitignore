@@ -4,3 +4,4 @@ __pycache__/
 artifacts/
 *.tmp
 .DS_Store
+experiments/env_eval_test/
