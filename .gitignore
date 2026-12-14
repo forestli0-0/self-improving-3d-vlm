@@ -5,3 +5,5 @@ artifacts/
 *.tmp
 .DS_Store
 experiments/env_eval_test/
+dataset/assets/*.glb
+dataset/images/

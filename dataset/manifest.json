@@ -1,0 +1,265 @@
+{
+  "source": "https://github.com/mintdotgg/free-3d-models",
+  "license": "CC0-1.0",
+  "splits": {
+    "train": 12,
+    "test": 3
+  },
+  "assets": [
+    {
+      "asset_id": "cargo-container-ship",
+      "name": "Cargo Container Ship",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3572a8f8d944bcf60e0d98565f82ffc74d74f00a09a6038cdefb0f9bd18b4b5f",
+      "glb_path": "dataset/assets/cargo-container-ship.glb",
+      "size_bytes": 2161260,
+      "vertices": 18812,
+      "triangles": 19526,
+      "bbox_extents": [
+        0.4949,
+        0.6856,
+        1.8996
+      ]
+    },
+    {
+      "asset_id": "harbor-tugboat",
+      "name": "Harbor Tugboat",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3c0dbf6ba22e9219007d35208ee92d4d12b6476e7783cc45e45c602735a9b7b2",
+      "glb_path": "dataset/assets/harbor-tugboat.glb",
+      "size_bytes": 1884952,
+      "vertices": 20107,
+      "triangles": 19860,
+      "bbox_extents": [
+        1.4214,
+        1.7673,
+        1.8939
+      ]
+    },
+    {
+      "asset_id": "cruise-ship",
+      "name": "Cruise Ship",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/a9bf3fb1df66f10d740ee289e982c02d20bb2ee501ca9da5a34f467c49a9482c",
+      "glb_path": "dataset/assets/cruise-ship.glb",
+      "size_bytes": 2523788,
+      "vertices": 19461,
+      "triangles": 18710,
+      "bbox_extents": [
+        0.8755,
+        1.5482,
+        1.8936
+      ]
+    },
+    {
+      "asset_id": "oil-tanker-ship",
+      "name": "Oil Tanker Ship",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/892fb3ded60fd4b121f76d299eca41fe2e4064cfccd396c2137a6d2f5c4ce222",
+      "glb_path": "dataset/assets/oil-tanker-ship.glb",
+      "size_bytes": 2602252,
+      "vertices": 22367,
+      "triangles": 19162,
+      "bbox_extents": [
+        0.4446,
+        0.6215,
+        1.9039
+      ]
+    },
+    {
+      "asset_id": "fishing-trawler",
+      "name": "Fishing Trawler",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3528955f1e38cd69b8a07bb0469c6302eb0140d29baef27674f09bc81ccf3e5f",
+      "glb_path": "dataset/assets/fishing-trawler.glb",
+      "size_bytes": 2590308,
+      "vertices": 21343,
+      "triangles": 19734,
+      "bbox_extents": [
+        0.7898,
+        1.3613,
+        1.9091
+      ]
+    },
+    {
+      "asset_id": "coast-guard-cutter",
+      "name": "Coast Guard Cutter",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6192943437d57274f55768cbf674f5ea07f02af56ccf7eeac2cf97c7d48c0908",
+      "glb_path": "dataset/assets/coast-guard-cutter.glb",
+      "size_bytes": 2429160,
+      "vertices": 21392,
+      "triangles": 19978,
+      "bbox_extents": [
+        0.4544,
+        0.9103,
+        1.8949
+      ]
+    },
+    {
+      "asset_id": "luxury-motor-yacht",
+      "name": "Luxury Motor Yacht",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/40e3a000d668c3a9e99827ad01b814148ecd109b2d5d0bda02c647a6ae15fa00",
+      "glb_path": "dataset/assets/luxury-motor-yacht.glb",
+      "size_bytes": 2273828,
+      "vertices": 18481,
+      "triangles": 19376,
+      "bbox_extents": [
+        0.4726,
+        0.7958,
+        1.8856
+      ]
+    },
+    {
+      "asset_id": "red-speedboat",
+      "name": "Red Speedboat",
+      "domain": "ship",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/e1d35305966358465f99551ea119463e01f3061cecde7689b12968646f6213bc",
+      "glb_path": "dataset/assets/red-speedboat.glb",
+      "size_bytes": 1577152,
+      "vertices": 15455,
+      "triangles": 19678,
+      "bbox_extents": [
+        1.6235,
+        1.54,
+        1.8864
+      ]
+    },
+    {
+      "asset_id": "red-sedan-car",
+      "name": "Red Sedan Car",
+      "domain": "car",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/b3129206b0b55c25897905177871f56214f4cbbfef4bfd059ea48ee2820ef6ce",
+      "glb_path": "dataset/assets/red-sedan-car.glb",
+      "size_bytes": 1901072,
+      "vertices": 17215,
+      "triangles": 19696,
+      "bbox_extents": [
+        0.8742,
+        0.6402,
+        1.9006
+      ]
+    },
+    {
+      "asset_id": "blue-pickup-truck",
+      "name": "Blue Pickup Truck",
+      "domain": "car",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/94cdd5d52a8cc9f94a3f8f31dc74f6e0e10eb6575ed735cc589f81312bd512d8",
+      "glb_path": "dataset/assets/blue-pickup-truck.glb",
+      "size_bytes": 1911972,
+      "vertices": 18555,
+      "triangles": 18960,
+      "bbox_extents": [
+        0.8152,
+        0.775,
+        1.9115
+      ]
+    },
+    {
+      "asset_id": "black-suv",
+      "name": "Black SUV",
+      "domain": "car",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/888cbe2c9ab99868c0c5ee4f7e2a43b6dc75972c53bccf013422f2a2be323089",
+      "glb_path": "dataset/assets/black-suv.glb",
+      "size_bytes": 1918232,
+      "vertices": 17563,
+      "triangles": 19974,
+      "bbox_extents": [
+        0.8823,
+        0.8337,
+        1.8845
+      ]
+    },
+    {
+      "asset_id": "white-delivery-van",
+      "name": "White Delivery Van",
+      "domain": "car",
+      "split": "train",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/13f1d50ed2dc15df034427f87b2e335bdf67714e76a624e145fe125394d1286a",
+      "glb_path": "dataset/assets/white-delivery-van.glb",
+      "size_bytes": 1778440,
+      "vertices": 15992,
+      "triangles": 19724,
+      "bbox_extents": [
+        0.8012,
+        0.8645,
+        1.898
+      ]
+    },
+    {
+      "asset_id": "icebreaker-ship",
+      "name": "Icebreaker Ship",
+      "domain": "ship",
+      "split": "test",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/94b33161730e30927bc9a08073b7dfe643f6615c624e7482705857c843d16bb5",
+      "glb_path": "dataset/assets/icebreaker-ship.glb",
+      "size_bytes": 2178484,
+      "vertices": 21070,
+      "triangles": 19434,
+      "bbox_extents": [
+        0.9394,
+        1.6176,
+        1.913
+      ]
+    },
+    {
+      "asset_id": "passenger-car-ferry",
+      "name": "Passenger Car Ferry",
+      "domain": "ship",
+      "split": "test",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/900ac59fbec261f72b768711b8d10906545baba560a8b26969f9f596a69ece49",
+      "glb_path": "dataset/assets/passenger-car-ferry.glb",
+      "size_bytes": 2365560,
+      "vertices": 21338,
+      "triangles": 19658,
+      "bbox_extents": [
+        0.5329,
+        0.6843,
+        1.8969
+      ]
+    },
+    {
+      "asset_id": "yellow-taxi-cab",
+      "name": "Yellow Taxi Cab",
+      "domain": "car",
+      "split": "test",
+      "license": "CC0-1.0",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6b6203883c279bfad13d080cf069b777eb0ae4cc70e04533f9e52360c744ad91",
+      "glb_path": "dataset/assets/yellow-taxi-cab.glb",
+      "size_bytes": 1922080,
+      "vertices": 18169,
+      "triangles": 18858,
+      "bbox_extents": [
+        0.8284,
+        0.7099,
+        1.8967
+      ]
+    }
+  ]
+}
