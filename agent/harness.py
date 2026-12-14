@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
+from agents.exceptions import MaxTurnsExceeded
 from agents import (
     Agent,
     FunctionTool,
@@ -272,6 +273,8 @@ class MinimalVLMAgentHarness:
 
         try:
             await Runner.run(agent, input=user_input, max_turns=self.max_turns)
+        except MaxTurnsExceeded:
+            pass
         finally:
             await client.close()
 
